@@ -1,0 +1,15 @@
+{
+  "name": "hosteria-encuestas-web",
+  "version": "1.0.0",
+  "description": "Encuesta de Recepcion - Hosteria Municipal Atahualpa Yupanqui (web estatica + panel admin)",
+  "private": true,
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "test": "node test-e2e.js"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "jsdom": "^29.1.1"
+  }
+}

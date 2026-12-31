@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Panel · Encuestas de Recepción — Hostería Atahualpa Yupanqui</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin">
+
+  <!-- ======================= Pantalla de login ======================= -->
+  <div id="pantalla-login" class="login-wrap">
+    <div class="login-card">
+      <svg class="login-marca" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M13 36c-.5-9 4-17 10-22-.5 8-2.5 15.5-3 22z" fill="#1f4e79"/>
+        <path d="M23 36c-.5-11 5-20 12-25-1.5 9.5-5 18-6.5 25z" fill="#a84c2a"/>
+        <path d="M29 36c.5-7 3.5-13 8-17-.5 6.5-2 12-3.5 17z" fill="#d9a441"/>
+      </svg>
+      <h1>Panel de administración</h1>
+      <p class="login-sub">Encuestas de recepción · Hostería Municipal Atahualpa Yupanqui</p>
+      <form id="form-login" novalidate>
+        <label for="login-user">Usuario</label>
+        <input id="login-user" type="text" autocomplete="username" required>
+        <label for="login-pass">Clave</label>
+        <input id="login-pass" type="password" autocomplete="current-password" required>
+        <p id="login-error" class="login-error" hidden>Usuario o clave incorrectos.</p>
+        <button type="submit" class="btn btn-primary btn-block">Ingresar</button>
+      </form>
+      <p class="login-note">Acceso interno del hotel · <a href="index.html">Ir a la encuesta</a></p>
+    </div>
+  </div>
+
+  <!-- ======================= Aplicación ======================= -->
+  <div id="pantalla-app" hidden>
+
+    <header class="topbar">
+      <div class="brand">
+        <svg class="marca" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M13 36c-.5-9 4-17 10-22-.5 8-2.5 15.5-3 22z" fill="#1f4e79"/>
+          <path d="M23 36c-.5-11 5-20 12-25-1.5 9.5-5 18-6.5 25z" fill="#a84c2a"/>
+          <path d="M29 36c.5-7 3.5-13 8-17-.5 6.5-2 12-3.5 17z" fill="#d9a441"/>
+        </svg>
+        <span class="brand-txt">Hostería <strong>Atahualpa Yupanqui</strong><small>Encuestas · Administración</small></span>
+      </div>
+      <button type="button" id="btn-logout" class="btn btn-mini">Salir</button>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Secciones del panel">
+      <button type="button" class="tab sel" data-tab="resumen" role="tab" aria-selected="true">Resumen</button>
+      <button type="button" class="tab" data-tab="encuestas" role="tab" aria-selected="false">Encuestas</button>
+      <button type="button" class="tab" data-tab="datos" role="tab" aria-selected="false">Datos</button>
+      <button type="button" id="btn-recargar" class="btn btn-mini tab-recargar" title="volver a cargar los datos">↻ Actualizar</button>
+    </nav>
+
+    <div id="cargando-datos" class="cargando" hidden>⏳ Cargando datos…</div>
+
+    <main>
+
+      <!-- ===================== Pestaña Resumen ===================== -->
+      <section id="tab-resumen" class="panel">
+        <div id="estado-vacio" class="card vacio" hidden>
+          <div class="vacio-icono">📭</div>
+          <h2>Todavía no hay encuestas en este dispositivo</h2>
+          <p>Las respuestas se guardan en el navegador donde se completa la encuesta.
+             Usá la misma tablet / PC de recepción, o importá archivos JSON desde la
+             pestaña <strong>Datos</strong>. Al conectar Supabase, todo se centraliza aquí.</p>
+        </div>
+
+        <div id="contenido-resumen" hidden>
+          <div class="kpis" id="kpis"></div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3 class="card-titulo">Promedio por sección</h3>
+              <div id="bar-secciones"></div>
+            </div>
+            <div class="card">
+              <h3 class="card-titulo">Recepcionistas <small>(promedio de su sección)</small></h3>
+              <div id="bar-recepcion"></div>
+            </div>
+            <div class="card">
+              <h3 class="card-titulo">Experiencia general</h3>
+              <div id="bar-experiencia"></div>
+            </div>
+            <div class="card">
+              <h3 class="card-titulo">Motivo de la visita</h3>
+              <div id="bar-motivo"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-titulo">Lo que más destacan y lo que más piden mejorar</h3>
+            <div class="opiniones-grid" id="opiniones-resaltadas"></div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-titulo">Últimas encuestas</h3>
+            <div id="ultimas"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== Pestaña Encuestas ===================== -->
+      <section id="tab-encuestas" class="panel" hidden>
+        <div class="card filtros">
+          <div class="filtro">
+            <label for="f-desde">Desde</label>
+            <input type="date" id="f-desde">
+          </div>
+          <div class="filtro">
+            <label for="f-hasta">Hasta</label>
+            <input type="date" id="f-hasta">
+          </div>
+          <div class="filtro">
+            <label for="f-habitacion">Habitación</label>
+            <input type="text" id="f-habitacion" placeholder="Ej.: 12" maxlength="6">
+          </div>
+          <div class="filtro">
+            <label for="f-recepcionista">Recepcionista</label>
+            <select id="f-recepcionista"><option value="">Todos</option></select>
+          </div>
+          <button type="button" id="f-limpiar" class="btn btn-mini filtro-btn">Limpiar</button>
+        </div>
+        <div id="lista-encuestas"></div>
+      </section>
+
+      <!-- ===================== Pestaña Datos ===================== -->
+      <section id="tab-datos" class="panel" hidden>
+        <div class="card">
+          <h3 class="card-titulo">Exportar</h3>
+          <p class="texto-suave">Descargá todas las respuestas de este dispositivo.</p>
+          <div class="botonera">
+            <button type="button" id="btn-csv" class="btn btn-primary">Descargar CSV (Excel)</button>
+            <button type="button" id="btn-json" class="btn btn-ghost">Descargar JSON</button>
+          </div>
+        </div>
+
+        <div class="card" id="card-importar">
+          <h3 class="card-titulo">Importar</h3>
+          <p class="texto-suave">Si una encuesta se completó en otro celular, exportala allí en JSON y sumala aquí (no duplica respuestas).</p>
+          <label class="btn btn-ghost btn-file">
+            Importar archivo JSON
+            <input type="file" id="input-importar" accept="application/json,.json" hidden>
+          </label>
+        </div>
+
+        <div class="card">
+          <h3 class="card-titulo">Almacenamiento</h3>
+          <p id="info-storage" class="texto-suave"></p>
+          <p id="nota-supabase" class="nota-supabase">🔌 Conectando…</p>
+          <button type="button" id="btn-borrar-todo" class="btn btn-peligro">Borrar todas las encuestas de este dispositivo</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ======================= Modal detalle ======================= -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-fondo" data-cerrar></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-label="Detalle de la encuesta">
+      <div class="modal-cabeza">
+        <h2>Encuesta</h2>
+        <button type="button" class="modal-cerrar" data-cerrar aria-label="Cerrar">✕</button>
+      </div>
+      <div id="modal-contenido"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script defer src="assets/supabase.js"></script>
+  <script defer src="js/supabase-config.js"></script>
+  <script defer src="js/config.js"></script>
+  <script defer src="js/store.js"></script>
+  <script defer src="js/admin.js"></script>
+</body>
+</html>

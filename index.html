@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Encuesta de Recepción · Hostería Municipal Atahualpa Yupanqui</title>
+  <meta name="description" content="Compartí tu experiencia en la Hostería Municipal Atahualpa Yupanqui, Tafí Viejo, Tucumán.">
+  <meta name="theme-color" content="#3b3733">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <noscript><p style="padding:24px;font-family:sans-serif">Esta encuesta necesita JavaScript habilitado en el navegador.</p></noscript>
+
+  <div class="app">
+
+    <!-- ======================= Barra superior ======================= -->
+    <header class="topbar">
+      <div class="brand">
+        <svg class="marca" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M13 36c-.5-9 4-17 10-22-.5 8-2.5 15.5-3 22z" fill="#1f4e79"/>
+          <path d="M23 36c-.5-11 5-20 12-25-1.5 9.5-5 18-6.5 25z" fill="#a84c2a"/>
+          <path d="M29 36c.5-7 3.5-13 8-17-.5 6.5-2 12-3.5 17z" fill="#d9a441"/>
+        </svg>
+        <span class="brand-txt">Hostería <strong>Atahualpa Yupanqui</strong><small>Tafí Viejo · Tucumán</small></span>
+      </div>
+      <div class="progress" id="progress" hidden>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <span class="progress-label" id="progress-label">Paso 1 de 9</span>
+      </div>
+    </header>
+
+    <main>
+
+      <!-- ==================== Paso 0 · Portada ==================== -->
+      <section class="step" id="step-0">
+        <div class="hero">
+          <img src="assets/foto-hosteria.jpg" alt="Fachada de la Hostería Municipal Atahualpa Yupanqui, Tafí Viejo, Tucumán">
+          <div class="hero-overlay">
+            <span class="hero-tag">Tafí Viejo · Tucumán · Argentina</span>
+            <h1>Hostería Municipal<br>Atahualpa Yupanqui</h1>
+            <div class="logo-stripe" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+        </div>
+
+        <div class="card intro">
+          <span class="kicker">Encuesta de Recepción</span>
+          <h2>Su experiencia nos importa</h2>
+          <p class="welcome">
+            Bienvenido/a. Cada huésped que llega a nuestra casa merece la calidez de
+            Tafí Viejo. Dedicá unos minutos a contarnos cómo fue tu estadía: tu
+            opinión nos ayuda a seguir mejorando cada día.
+          </p>
+          <ul class="intro-meta">
+            <li><span>⏱</span> Menos de 5 minutos</li>
+            <li><span>🕶</span> Respuesta anónima</li>
+            <li><span>📱</span> Podés reanudarla si la cerrás</li>
+          </ul>
+          <button id="btn-comenzar" class="btn btn-primary btn-block">Comenzar la encuesta</button>
+          <a href="#" id="btn-reiniciar" class="link-ghost" hidden>Empezar de nuevo (descartar borrador)</a>
+        </div>
+      </section>
+
+      <!-- =============== Paso 1 · Información de la estadía =============== -->
+      <section class="step" id="step-1" hidden>
+        <div class="step-head">
+          <span class="step-num">1</span>
+          <div><h2>Información de la estadía</h2><p class="step-sub">Unos datos rápidos para ubicar tu visita.</p></div>
+        </div>
+
+        <div class="card campo" id="campo-fecha">
+          <label for="input-fecha">Fecha de estadía</label>
+          <input type="date" id="input-fecha" data-campo="estadia.fecha">
+        </div>
+
+        <div class="card campo" id="campo-habitacion">
+          <label for="input-habitacion">Número de habitación</label>
+          <input type="text" id="input-habitacion" data-campo="estadia.habitacion" inputmode="text" maxlength="6" placeholder="Ej.: 12" autocomplete="off">
+        </div>
+
+        <div class="card campo" id="campo-primera">
+          <label>¿Es la primera vez que se hospeda en nuestro hotel?</label>
+          <div class="chips" data-group="estadia.primeraVisita" role="group" aria-label="¿Primera vez?">
+            <button type="button" class="chip" data-valor="Sí">Sí</button>
+            <button type="button" class="chip" data-valor="No">No</button>
+          </div>
+        </div>
+
+        <div class="card campo" id="campo-motivo">
+          <label>¿Cuál fue el motivo de su visita?</label>
+          <div class="chips" data-group="estadia.motivo" role="group" aria-label="Motivo de la visita">
+            <button type="button" class="chip" data-valor="Turismo">Turismo</button>
+            <button type="button" class="chip" data-valor="Trabajo">Trabajo</button>
+            <button type="button" class="chip" data-valor="Eventos">Eventos</button>
+            <button type="button" class="chip" data-valor="Otro">Otro</button>
+          </div>
+          <div id="caja-motivo-otro" class="subcampo" hidden>
+            <label for="input-motivo-otro">¿Cuál fue el motivo?</label>
+            <input type="text" id="input-motivo-otro" data-campo="estadia.motivoOtro" maxlength="80" placeholder="Contanos brevemente" autocomplete="off">
+          </div>
+        </div>
+      </section>
+
+      <!-- =============== Paso 2 · Personal de recepción =============== -->
+      <section class="step" id="step-2" hidden>
+        <div class="step-head">
+          <span class="step-num">2</span>
+          <div><h2>Evaluación del personal de recepción</h2><p class="step-sub">Contanos cómo fue la atención en recepción.</p></div>
+        </div>
+
+        <div class="card campo" id="campo-recepcionista">
+          <label>¿Qué recepcionista lo atendió durante su estadía?</label>
+          <div class="chips" data-group="recepcionista" role="group" aria-label="Recepcionista que atendió">
+            <!-- Se generan desde config -->
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="estrellas-head">
+            <h3>Califique los siguientes aspectos</h3>
+            <p class="leyenda-estrellas">1 = Malo · 5 = Excelente</p>
+          </div>
+          <div class="lista-estrellas" id="stars-recepcion" data-estrellas="recepcion"></div>
+        </div>
+      </section>
+
+      <!-- =============== Paso 3 · Limpieza e higiene =============== -->
+      <section class="step" id="step-3" hidden>
+        <div class="step-head">
+          <span class="step-num">3</span>
+          <div><h2>Limpieza e higiene</h2><p class="step-sub">Su opinión sobre el orden y la higiene del hotel.</p></div>
+        </div>
+        <div class="card">
+          <div class="estrellas-head">
+            <h3>¿Cómo calificaría…?</h3>
+            <p class="leyenda-estrellas">1 = Malo · 5 = Excelente</p>
+          </div>
+          <div class="lista-estrellas" id="stars-limpieza" data-estrellas="limpieza"></div>
+        </div>
+      </section>
+
+      <!-- =============== Paso 4 · Gastronomía =============== -->
+      <section class="step" id="step-4" hidden>
+        <div class="step-head">
+          <span class="step-num">4</span>
+          <div><h2>Gastronomía y servicio de alimentos</h2><p class="step-sub">Restaurantes, bar y mesa del hotel.</p></div>
+        </div>
+        <div class="card">
+          <div class="estrellas-head">
+            <h3>¿Cómo calificaría…?</h3>
+            <p class="leyenda-estrellas">1 = Malo · 5 = Excelente</p>
+          </div>
+          <div class="lista-estrellas" id="stars-gastronomia" data-estrellas="gastronomia"></div>
+        </div>
+      </section>
+
+      <!-- =============== Paso 5 · Instalaciones =============== -->
+      <section class="step" id="step-5" hidden>
+        <div class="step-head">
+          <span class="step-num">5</span>
+          <div><h2>Instalaciones y comodidad</h2><p class="step-sub">Habitación, mobiliario y espacios del hotel.</p></div>
+        </div>
+        <div class="card">
+          <div class="estrellas-head">
+            <h3>¿Cómo calificaría…?</h3>
+            <p class="leyenda-estrellas">1 = Malo · 5 = Excelente</p>
+          </div>
+          <div class="lista-estrellas" id="stars-instalaciones" data-estrellas="instalaciones"></div>
+        </div>
+      </section>
+
+      <!-- =============== Paso 6 · Servicios complementarios =============== -->
+      <section class="step" id="step-6" hidden>
+        <div class="step-head">
+          <span class="step-num">6</span>
+          <div><h2>Servicios complementarios</h2><p class="step-sub">Restaurante, bar y el servicio durante su estadía.</p></div>
+        </div>
+        <div class="card">
+          <div class="estrellas-head">
+            <h3>¿Cómo fue su experiencia…?</h3>
+            <p class="leyenda-estrellas">1 = Malo · 5 = Excelente</p>
+          </div>
+          <div class="lista-estrellas" id="stars-servicios" data-estrellas="servicios"></div>
+        </div>
+      </section>
+
+      <!-- =============== Paso 7 · Evaluación general =============== -->
+      <section class="step" id="step-7" hidden>
+        <div class="step-head">
+          <span class="step-num">7</span>
+          <div><h2>Evaluación general</h2><p class="step-sub">Mirá tu visita en perspectiva.</p></div>
+        </div>
+
+        <div class="card campo" id="campo-experiencia">
+          <label>¿Cómo calificaría su experiencia general en el hotel?</label>
+          <div class="chips" data-group="general.experiencia" role="group" aria-label="Experiencia general">
+            <button type="button" class="chip" data-valor="Excelente">Excelente</button>
+            <button type="button" class="chip" data-valor="Muy buena">Muy buena</button>
+            <button type="button" class="chip" data-valor="Buena">Buena</button>
+            <button type="button" class="chip" data-valor="Regular">Regular</button>
+            <button type="button" class="chip" data-valor="Mala">Mala</button>
+          </div>
+        </div>
+
+        <div class="card campo" id="campo-expectativas">
+          <label>¿Considera que el hotel cumplió con sus expectativas?</label>
+          <div class="chips" data-group="general.expectativas" role="group" aria-label="Expectativas">
+            <button type="button" class="chip" data-valor="Sí, completamente">Sí, completamente</button>
+            <button type="button" class="chip" data-valor="Parcialmente">Parcialmente</button>
+            <button type="button" class="chip" data-valor="No">No</button>
+          </div>
+        </div>
+
+        <div class="card campo" id="campo-recomendaria">
+          <label>¿Recomendaría nuestro hotel a familiares o amigos?</label>
+          <div class="chips" data-group="general.recomendaria" role="group" aria-label="¿Recomendaría?">
+            <button type="button" class="chip" data-valor="Sí">Sí</button>
+            <button type="button" class="chip" data-valor="No">No</button>
+            <button type="button" class="chip" data-valor="Tal vez">Tal vez</button>
+          </div>
+        </div>
+
+        <div class="card campo" id="campo-volveria">
+          <label>¿Volvería a hospedarse con nosotros?</label>
+          <div class="chips" data-group="general.volveria" role="group" aria-label="¿Volvería?">
+            <button type="button" class="chip" data-valor="Sí">Sí</button>
+            <button type="button" class="chip" data-valor="No">No</button>
+            <button type="button" class="chip" data-valor="Tal vez">Tal vez</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============== Paso 8 · Opiniones y sugerencias =============== -->
+      <section class="step" id="step-8" hidden>
+        <div class="step-head">
+          <span class="step-num">8</span>
+          <div><h2>Opiniones y sugerencias</h2><p class="step-sub">Su palabra es la parte más valiosa de esta encuesta.</p></div>
+        </div>
+
+        <div class="card campo">
+          <label for="txt-gusto">¿Qué fue lo que más le gustó de su estadía? <small class="opcional">(opcional)</small></label>
+          <textarea id="txt-gusto" data-campo="opiniones.gusto" rows="3" maxlength="500" placeholder="Cuéntenos…"></textarea>
+        </div>
+
+        <div class="card campo">
+          <label for="txt-mejorar">¿Qué aspecto considera que deberíamos mejorar? <small class="opcional">(opcional)</small></label>
+          <textarea id="txt-mejorar" data-campo="opiniones.mejorar" rows="3" maxlength="500" placeholder="Su opinión nos ayuda a crecer"></textarea>
+        </div>
+
+        <div class="card campo" id="campo-inconveniente">
+          <label>¿Tuvo algún inconveniente durante su estadía?</label>
+          <div class="chips" data-group="opiniones.inconveniente" role="group" aria-label="¿Tuvo algún inconveniente?">
+            <button type="button" class="chip" data-valor="Sí">Sí</button>
+            <button type="button" class="chip" data-valor="No">No</button>
+          </div>
+          <div id="caja-inconveniente" class="subcampo" hidden>
+            <label for="txt-inconveniente">En caso afirmativo, ¿podría comentarnos qué sucedió?</label>
+            <textarea id="txt-inconveniente" data-campo="opiniones.inconvenienteDetalle" rows="3" maxlength="500" placeholder="Relátenos lo ocurrido"></textarea>
+          </div>
+        </div>
+
+        <div class="card campo">
+          <label for="txt-sugerencia">¿Desea dejarnos alguna sugerencia adicional? <small class="opcional">(opcional)</small></label>
+          <textarea id="txt-sugerencia" data-campo="opiniones.sugerencia" rows="3" maxlength="500" placeholder="Estamos para escucharlo/a"></textarea>
+        </div>
+      </section>
+
+      <!-- =============== Paso 9 · Confirmación =============== -->
+      <section class="step" id="step-9" hidden>
+        <div class="step-head">
+          <span class="step-num">✓</span>
+          <div><h2>Revisá antes de enviar</h2><p class="step-sub">Podés volver a cualquier paso para editar.</p></div>
+        </div>
+        <div class="card">
+          <dl class="resumen" id="resumen-lista"></dl>
+          <p class="nota-envio">Al enviar, tu respuesta queda registrada de forma <strong>anónima</strong> para el equipo de la Hostería.</p>
+        </div>
+      </section>
+
+      <!-- ==================== Pantalla de gracias ==================== -->
+      <section class="step" id="screen-gracias" hidden>
+        <div class="card gracias">
+          <div class="gracias-sello" aria-hidden="true">★</div>
+          <h2>¡Muchas gracias por su tiempo!</h2>
+          <p>Su opinión nos ayuda a seguir mejorando. Esperamos volver a recibirlo/a
+             pronto en la Hostería Municipal Atahualpa Yupanqui.</p>
+          <div class="logo-stripe" aria-hidden="true"><i></i><i></i><i></i></div>
+          <button id="btn-nueva" class="btn btn-ghost">Realizar otra encuesta</button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ==================== Navegación inferior ==================== -->
+    <footer class="stepnav" id="stepnav" hidden>
+      <button type="button" id="btn-prev" class="btn btn-ghost">← Anterior</button>
+      <button type="button" id="btn-next" class="btn btn-primary">Siguiente →</button>
+      <button type="button" id="btn-submit" class="btn btn-primary" hidden>Enviar encuesta ✓</button>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script defer src="assets/supabase.js"></script>
+  <script defer src="js/supabase-config.js"></script>
+  <script defer src="js/config.js"></script>
+  <script defer src="js/store.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

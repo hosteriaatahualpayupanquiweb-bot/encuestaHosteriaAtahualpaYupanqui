@@ -1,0 +1,7 @@
+node_modules/
+test-export.csv
+.env
+.env.*
+*.out
+.DS_Store
+Thumbs.db
